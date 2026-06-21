@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStats | Patient Record Analyzer</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode"> <!-- Defaulting to dark mode for a premium feel -->
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">M</div>
+                <h1>MediStats</h1>
+            </div>
+            
+            <div class="header-controls">
+                <button onclick="window.print()" class="print-btn">🖨️ Print Report</button>
+                <label class="file-upload-btn">
+                    Upload CSV
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                </label>
+                <button id="themeToggle" class="theme-toggle">☀️ Light Mode</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Patients</h3>
+                    <p id="totalPatients" class="stat-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Age</h3>
+                    <p id="averageAge" class="stat-value">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Male / Female Ratio</h3>
+                    <p id="genderRatio" class="stat-value">--</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Most Common Disease</h3>
+                    <p id="commonDisease" class="stat-value">--</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container glass-panel">
+                    <h2>Gender Distribution</h2>
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div class="chart-container glass-panel">
+                    <h2>Disease Prevalence</h2>
+                    <canvas id="diseaseChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="table-container glass-panel">
+                <div class="table-header-row">
+                    <h2>Recent Patients</h2>
+                    <input type="text" id="searchInput" placeholder="Search by name or disease..." class="search-input">
+                </div>
+                <div class="table-wrapper">
+                    <table id="patientsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Disease</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- PapaParse for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
